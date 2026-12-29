@@ -107,3 +107,66 @@ nav a.on{border-bottom:2px solid var(--ink);padding-bottom:2px}
 
 .tile:has(.slot),.story .tile:has(.slot),.teaser .tile:has(.slot){padding:0;overflow:hidden}
 .slot{max-width:100%;height:auto;max-height:460px}
+
+/* ===== Giỏ hàng và form đặt hàng ===== */
+.cart-table td{vertical-align:middle}
+.cart-item{display:flex;align-items:center;gap:16px}
+.cart-item .photo,.cart-item .bottle{width:64px;height:80px;aspect-ratio:auto;object-fit:cover;flex:none}
+.qty{display:inline-flex;align-items:center;border:1px solid #aab2bd;border-radius:2px}
+.qty form{margin:0}
+.qty button{background:none;color:var(--ink);width:40px;height:40px;padding:0;font-size:18px}
+.qty button:hover{background:#eef0f2}
+.qty span{min-width:28px;text-align:center}
+.cart-table .num{text-align:right;white-space:nowrap}
+.cart-table .total td{border-bottom:0;font-size:18px;font-weight:600}
+.checkout-form{gap:18px;max-width:560px}
+.field label{display:block;border:0;padding:0;margin-bottom:6px;background:none;font-weight:500;cursor:auto}
+.field input{width:100%}
+.checkout-form fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.checkout-form legend{font-weight:500;margin-bottom:6px;padding:0}
+.checkout-form .opt{align-items:flex-start}
+.checkout-form .opt input,.checkout-form .consent input{margin-top:6px;flex:none}
+.checkout-form .opt:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt small{display:block;color:var(--ink2);font-size:14px}
+.form label.consent{align-items:flex-start;border:0;padding:0;background:none;font-size:15px}
+.form .consent input{padding:0}
+.alert{border:1px solid var(--bad);color:var(--bad);background:#fff;padding:14px 16px;max-width:560px}
+@media(max-width:700px){
+  .cart-table,.cart-table tbody,.cart-table tr,.cart-table td{display:block;width:100%}
+  .cart-table .head{display:none}
+  .cart-table tr{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .cart-table td{border:0;padding:6px 0;display:flex;justify-content:space-between;align-items:center}
+  .cart-table td[data-l]::before{content:attr(data-l);color:var(--ink2);font-weight:400;font-size:15px}
+  .cart-table .sum{display:flex;justify-content:space-between}
+  .cart-table .sum td{width:auto}
+  .cart-table .sum td:last-child{display:none}
+}
+
+/* ===== Chi tiết sản phẩm ===== */
+.crumb{margin:32px 0 20px;font-size:14px;color:var(--ink2)}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.product .tile{margin:0}
+.product h1{font-size:clamp(32px,4.4vw,46px)}
+.product .price{font-size:22px;margin:12px 0 20px}
+.product .intro{font-size:17px;color:var(--ink2);max-width:52ch}
+.scent{list-style:none;margin:24px 0;padding:0;border-top:1px solid var(--line)}
+.scent li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.product .facts{font-size:15px;color:var(--ink2);margin-top:24px}
+.product-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:48px}
+.product-photos img{width:100%;display:block}
+@media(max-width:760px){.product{grid-template-columns:1fr;gap:24px}}
+
+/* ===== Trang chính sách ===== */
+.policy{display:grid;grid-template-columns:220px minmax(0,68ch);gap:56px;margin-top:48px}
+.policy aside a{display:block;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.policy aside a.on{font-weight:600}
+.policy h1{font-size:36px;margin-bottom:16px}
+.policy h2{font-size:22px;margin:32px 0 8px}
+.policy p,.policy li{color:var(--ink2)}
+@media(max-width:760px){.policy{grid-template-columns:1fr;gap:28px;margin-top:28px}}
+
+/* ===== Quản trị ===== */
+.admin-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:40px 0 20px}
+.admin-scroll{overflow-x:auto}
+.admin-scroll td,.admin-scroll th{font-size:14px;padding:10px 12px}
+.admin-scroll form{display:inline}

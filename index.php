@@ -1,28 +1,6 @@
 <?php require 'config.php';
-// Ảnh chi tiết của sản phẩm: images/3d-<id>.png|jpg (ảnh chính) và images/detail-<id>-2.jpg, detail-<id>-3.jpg... (ảnh thêm)
-function detail_photos($id) {
-    $dir = __DIR__ . '/images'; $out = [];
-    if (is_dir($dir)) {
-        foreach (scandir($dir) as $f) {
-            if (preg_match('/^(?:3d-' . (int)$id . '|detail-' . (int)$id . '-\d+)\.(?:png|jpe?g|webp)$/i', $f)) {
-                $out[] = 'images/' . $f . '?v=' . filemtime($dir . '/' . $f);
-            }
-        }
-    }
-    natsort($out); return array_values($out);
-}
-// Nội dung câu chuyện + tầng hương của từng bục (key = id sản phẩm). TỰ SỬA Ở ĐÂY.
-$stories = [
-  7 => ['caption' => 'Bông lúa, lá dừa, gáo dừa và những viên đá, xếp thành một thế cân bằng mong manh như một buổi chiều miền Tây.',
-        'story' => 'Một ngày trôi chậm trên sông nước miền Tây, khi trời và nước lững lờ theo cùng một nhịp. Vị ngọt mềm của vải và đào mở đầu, rồi dịu xuống thành sữa gạo béo mịn, thoang thoảng như cơm mới nấu. Hương cuối êm như lớp chăn mỏng buổi sớm. Dành cho những lúc trái tim muốn chậm lại một nhịp.',
-        'notes' => [['Hương đầu','Vải, Đào'], ['Hương giữa','Sữa gạo, Hoa táo'], ['Hương cuối','Diên vĩ, Nhựa bồ đề (Benzoin), Xạ hương trắng, Vani']]],
-  2 => ['caption' => 'Sắc tím của nếp cẩm và vị bùi béo của dừa, đặt cạnh nhau như một món ăn của ký ức.',
-        'story' => 'Một làn hơi ấm bùi béo của xôi nếp và khoai môn, nhưng không nặng mùi ẩm thực: rễ diên vĩ và hoa violet phủ lên da một lớp phấn mịn thanh nhã. Gỗ, sữa dừa và vani nán lại ở cuối như tấm voan mỏng. Ranh giới giữa mộc mạc và sang trọng.',
-        'notes' => [['Hương đầu','Khoai môn, Xôi nếp'], ['Hương giữa','Rễ diên vĩ (Orris), Hoa violet, Trà oolong'], ['Hương cuối','Vanilla, Sữa dừa']]],
-  4 => ['caption' => 'Nụ hoa, cánh bướm và sắc xanh sau cơn mưa trong một góc vườn tĩnh lặng.',
-        'story' => 'Hương vườn cây sau cơn dông: mùi đất ngai ngái, sương lạnh và lá non căng nhựa, xen hoa súng, ngọc lan, huệ trắng còn đẫm nước. Trong, tĩnh và xanh mát, đưa người ta về trạng thái nhẹ nhõm, vô lo.',
-        'notes' => [['Hương đầu','Hoa súng, Huệ trắng'], ['Hương giữa','Ngọc lan tây, Vetiver, Mùi đất sau mưa'], ['Hương cuối','Lá sen']]],
-];
+require 'product_data.php';
+$stories = product_stories();
 $order = [7, 2, 4];
 $st = $pdo->query('SELECT * FROM products WHERE id IN (7,2,4)');
 $byId = [];
@@ -41,7 +19,8 @@ $more = $pdo->query('SELECT * FROM products ORDER BY FIELD(id,7,2,4,1,3,5,6) LIM
 ?><!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Toouch</title>
+<title>Toouch | Nước hoa thủ công Việt Nam</title>
+<?= head_common('Toouch: nước hoa thủ công Việt Nam, mỗi mùi hương kể một câu chuyện.') ?>
 
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -54,8 +33,8 @@ body.sel{overflow:hidden}
 .top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:16px clamp(16px,4vw,48px)}
 .top a{color:var(--ink);text-decoration:none}
 .logo{font:700 26px "Playfair Display",serif}
-.top div{display:flex;gap:22px}
-.top div a:hover{text-decoration:underline}
+.top nav{display:flex;gap:22px}
+.top nav a:hover{text-decoration:underline}
 #home{flex:1;min-height:0;display:flex}
 #photo{flex:1;min-width:0;position:relative;overflow:hidden;container-type:size;display:grid;place-items:center}
 
@@ -169,7 +148,7 @@ body.sel .top{transform:translateY(-110%);opacity:0;visibility:hidden;pointer-ev
 .notes>div{background:#fff;border:1px solid #d8d1c4;padding:24px}
 .notes span{font:500 28px "Playfair Display",serif;color:var(--ink2)}
 .notes h3{margin:8px 0}.notes p{margin:0;color:var(--ink2);font-size:15px}
-.foot{background:var(--ink);color:#dfe5ee;padding:40px clamp(16px,4vw,48px)}
+.foot{background:var(--ink);color:#dfe5ee;padding:40px max(16px,calc((100% - 1120px)/2 + 32px))}
 .foot strong{font:700 22px "Playfair Display",serif;color:#fff}
 .foot p{margin:6px 0;max-width:60ch}.foot .small{font-size:13px;opacity:.7}
 .fnav{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0}.fnav a{color:#dfe5ee;text-decoration:none}.fnav a:hover{text-decoration:underline}
@@ -181,7 +160,7 @@ body.sel .top{transform:translateY(-110%);opacity:0;visibility:hidden;pointer-ev
 </style></head><body>
 <section id="hero">
 <header class="top"><a class="logo" href="index.php">Toouch</a>
-  <div><a href="products.php">Sản phẩm</a><a href="story.php">Câu chuyện</a><a href="contact.php">Liên hệ</a><a href="cart.php">Giỏ hàng (<?= (int)$cartN ?>)</a></div></header>
+  <button type="button" class="menu-btn" aria-expanded="false">Menu</button><nav><a href="products.php">Sản phẩm</a><a href="story.php">Câu chuyện</a><a href="contact.php">Liên hệ</a><a href="cart.php">Giỏ hàng (<?= (int)$cartN ?>)</a></nav></header>
 <main id="home">
   <section id="photo">
     <p id="hint">Chạm - nghe câu chuyện của sản phẩm</p>
@@ -242,17 +221,12 @@ body.sel .top{transform:translateY(-110%);opacity:0;visibility:hidden;pointer-ev
     <div class="notes steps">
       <div><span>01</span><h3>Chọn mùi hương</h3><p>Xem câu chuyện và tầng hương của từng sản phẩm.</p></div>
       <div><span>02</span><h3>Thêm vào giỏ</h3><p>Kiểm tra giỏ hàng và nhập thông tin giao hàng.</p></div>
-      <div><span>03</span><h3>Thanh toán</h3><p>Chọn thẻ ATM, ví MoMo, VNPay hoặc thanh toán khi nhận hàng.</p></div>
+      <div><span>03</span><h3>Thanh toán</h3><p>Chọn VNPay hoặc thanh toán khi nhận hàng.</p></div>
     </div>
     <p style="margin:32px 0 0"><a class="btn" href="products.php">Khám phá sản phẩm</a></p>
   </section>
 
-  <footer class="foot">
-    <strong>Toouch</strong>
-    <p>Nước hoa thủ công Việt Nam.</p>
-    <nav class="fnav"><?= nav_links('') ?></nav>
-    <p class="small">Website phục vụ môn học, không phải website chính thức của Toouch.</p>
-  </footer>
+  <footer class="foot"><?= footer_inner() ?></footer>
 </div>
 <script>
 var D = <?= json_encode($items, JSON_UNESCAPED_UNICODE) ?>;
