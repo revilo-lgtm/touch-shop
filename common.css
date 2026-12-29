@@ -1,0 +1,20 @@
+/* Dùng chung cho trang chủ (index.php) và các trang còn lại */
+.menu-btn{display:none}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;max-width:1120px}
+.foot-grid h4{margin:4px 0 12px;font:600 14px "Work Sans",sans-serif;color:#fff}
+.foot-grid a{display:block;color:#dfe5ee;text-decoration:none;margin:0 0 8px;font-size:15px}
+.foot-grid a:hover{text-decoration:underline}
+.foot-grid p{font-size:15px;margin:0 0 8px}
+.pay-tags span{display:inline-block;border:1px solid #5a6785;border-radius:3px;padding:4px 10px;margin:0 8px 8px 0;font-size:13px}
+.foot-note{border-top:1px solid #2f3d5e;margin-top:24px!important;padding-top:16px;font-size:13px;color:#aeb8ca;max-width:1120px!important}
+.item a{color:inherit;text-decoration:none}
+.item h3 a:hover{text-decoration:underline}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  .top.js .menu-btn{display:inline-flex;align-items:center;min-height:44px;background:none;color:#14213d;border:1px solid #14213d;padding:8px 16px;font:500 15px "Work Sans",sans-serif;border-radius:2px;cursor:pointer}
+  .top.js nav{display:none}
+  .top.js.open nav{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%}
+  .top.js.open nav a{padding:12px 0;border-bottom:1px solid #d5d9de;font-size:16px}
+  .top.open{background:#fff}
+}
+@media(max-width:460px){.foot-grid{grid-template-columns:1fr;gap:20px}}
